@@ -95,7 +95,7 @@ $window = [Windows.Markup.XamlReader]::Load($reader)
 function Find-Control([string]$name) { $window.FindName($name) }
 function Launch-App([string]$mode, [string]$file = '') {
     $argsList = @($mode, '--nologo')
-    if ($file) { $argsList += $file }
+    if ($file) { $argsList = @('--nologo', $file) }
     Start-Process -FilePath $Soffice -ArgumentList $argsList | Out-Null
 }
 (Find-Control 'Writer').Add_Click({ Launch-App '--writer' })
@@ -104,7 +104,7 @@ function Launch-App([string]$mode, [string]$file = '') {
 (Find-Control 'OpenFile').Add_Click({
     $dialog = New-Object Microsoft.Win32.OpenFileDialog
     $dialog.Filter = 'Office documents|*.odt;*.ods;*.odp;*.doc;*.docx;*.xls;*.xlsx;*.ppt;*.pptx;*.pdf|All files|*.*'
-    if ($dialog.ShowDialog()) { Launch-App '--writer' $dialog.FileName }
+    if ($dialog.ShowDialog()) { Launch-App '' $dialog.FileName }
 })
 (Find-Control 'OpenFolder').Add_Click({
     $dialog = New-Object System.Windows.Forms.FolderBrowserDialog
