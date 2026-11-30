@@ -36,7 +36,7 @@ The current repository is a source fork of Apache OpenOffice. The upstream codeb
 | Upstream source | Apache OpenOffice source fork on the `trunk` branch |
 | Licensing | Upstream license and NOTICE files retained |
 | Project identity | BanaOffice repository identity and project documentation |
-| Windows build research | Windows/MSVC build investigation documented in [win10-msvc](win10-msvc/README.md) |
+| Windows build research | Windows/MSVC build investigation and installed-app smoke-test script documented in [win10-msvc](win10-msvc/README.md) |
 | Automated checks | Pre-commit workflow |
 | BanaWriter / BanaSheets / BanaSlides product rebrand | In progress; not yet complete |
 | Installer and signed releases | Not yet delivered |
