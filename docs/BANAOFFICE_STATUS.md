@@ -90,3 +90,22 @@ The `win10-msvc` investigation reports that compilation and MSI generation compl
 ## Release rule
 
 Do not label a build as a stable BanaOffice release until the installer has been installed on a clean supported Windows environment, all three applications have launched, core document workflows have passed, and the required license/NOTICE materials are included.
+
+## Modern product experience (new work)
+
+The modernization direction is to retain the proven document engines while updating the shell, defaults and workflows. This is a staged design/implementation checklist—not a claim that the UI is already modernized.
+
+- [ ] Modern BanaOffice Start Center: compact app launcher, create/open actions, pinned/recent documents and templates.
+- [ ] Consistent product naming, iconography, splash/about and installer presentation across Writer, Sheets and Slides.
+- [ ] Modernized toolbars/ribbon: clearer grouping, compact density option, searchable commands and keyboard-first navigation.
+- [ ] Theme system: light, dark and system-following modes with high-contrast support; verify document canvas contrast separately.
+- [ ] Better first-run setup: file associations, default save formats, language and privacy options; no account requirement.
+- [ ] Accessibility: keyboard navigation, screen-reader labels, scalable UI and high-contrast validation.
+- [ ] Document workflows: template gallery, recent files, autosave/recovery visibility, export-to-PDF affordance and improved compatibility notices.
+- [ ] Performance: startup profiling, large-file benchmarks, memory measurements and removal of unnecessary startup services where safe.
+- [ ] Modern file-format interoperability: regression corpus and round-trip tests for DOCX/XLSX/PPTX and ODF.
+- [ ] Visual QA at 100%, 125%, 150% and 200% DPI, multiple screen sizes, and dark/light OS settings.
+
+### Upgrade policy
+
+Do not replace the document engines or perform a broad UI rewrite before the Windows build and runtime are stable. Implement the new shell and shared visual system incrementally, with existing file workflows preserved and each change backed by smoke/regression tests.
