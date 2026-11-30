@@ -577,3 +577,28 @@ The rate is the useful number here. On `win10-64-minimal` the last mile was six
 defects in four families; this branch took forty in a dozen to reach a green
 build, and a green build is not the finish line — it is the point at which the
 runtime questions start.
+
+
+## Installed-product smoke check
+
+A post-install launcher check is provided at
+[`verify-install.ps1`](verify-install.ps1). Run it from a Windows PowerShell
+session after installing a build:
+
+```powershell
+Set-ExecutionPolicy -Scope Process Bypass
+.\verify-install.ps1 -InstallRoot 'C:\Program Files\BanaOffice'
+```
+
+The script checks for the shared launcher and the Writer, Calc and Impress
+executables, then starts each application with a separate temporary user
+profile. It writes `banaoffice-smoke-report.txt` (or the path supplied with
+`-ReportPath`) and returns a non-zero exit code when a required file is
+missing or a launcher fails. Use the actual installation directory if it
+differs from the example.
+
+This is a first-start smoke check only. It does **not** validate document
+round trips, printing, UNO bridge exception propagation, installer repair or
+uninstall, runtime dependency completeness, or a clean-machine installation.
+A passing result must not be used to waive those release gates. The current
+x86 bridge failure and staged-runtime gap described above remain unresolved.
