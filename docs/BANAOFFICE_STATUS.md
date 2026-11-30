@@ -95,7 +95,8 @@ Do not label a build as a stable BanaOffice release until the installer has been
 
 The modernization direction is to retain the proven document engines while updating the shell, defaults and workflows. This is a staged design/implementation checklist—not a claim that the UI is already modernized.
 
-- [ ] Modern BanaOffice Start Center: compact app launcher, create/open actions, pinned/recent documents and templates.
+- [x] Initial Windows PowerShell/WPF Start Center prototype: compact app launch, open-file, browse-folder, PDF open and theme toggle (`win10-msvc/BanaOffice-StartCenter.ps1`).
+- [ ] Integrate launcher with installer and validate on Windows; implement recent/pinned documents and template gallery.
 - [ ] Consistent product naming, iconography, splash/about and installer presentation across Writer, Sheets and Slides.
 - [ ] Modernized toolbars/ribbon: clearer grouping, compact density option, searchable commands and keyboard-first navigation.
 - [ ] Theme system: light, dark and system-following modes with high-contrast support; verify document canvas contrast separately.
