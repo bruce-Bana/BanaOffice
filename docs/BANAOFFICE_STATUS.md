@@ -68,7 +68,9 @@ This document separates inherited upstream capabilities from work that must be c
 - [ ] Correct installer runtime staging: the investigation documents that VC90 CRT files are staged while the modern VC runtime/UCRT required by the build is missing from a clean-machine install.
 - [ ] Validate the build on a clean Windows runner with pinned toolchain versions.
 - [ ] Build and install both x64 and (if retained) x86 configurations.
-- [ ] Run startup, smoke, document round-trip and UNO bridge tests.
+- [x] Add a repeatable installed-file and first-launch smoke-test script (`win10-msvc/verify-install.ps1`).
+- [ ] Run the installed-product smoke test on a clean Windows machine.
+- [ ] Run document round-trip and UNO bridge tests.
 - [ ] Package a BanaOffice-branded installer and portable archive.
 - [ ] Generate checksums, software bill of materials and release notes.
 - [ ] Sign release artifacts when a signing identity is available.
