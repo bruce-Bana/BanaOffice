@@ -79,8 +79,7 @@ try {
             $Arguments = @(
                 $App.Argument,
                 '--nologo',
-                '--nodefault',
-                "--env:UserInstallation=$ProfileUri"
+                "-env:UserInstallation=$ProfileUri"
             )
 
             Add-Result "START $($App.Name)"
